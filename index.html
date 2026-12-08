@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工厂能耗优化助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#10b981;--accent-dark:#10b981;--accent-soft:#10b98118}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">💡</div>
+    <div><h1>工厂能耗优化助手<span class="beta">演示 Demo</span></h1>
+      <p>用电账单里藏着节省空间，算给你看</p></div>
+  </div>
+  <div class="badges"><span class="badge">智能制造</span>
+    <span class="badge alt">重复提效</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">今日总用电</div>
+        <div class="kpi-value">18,420 kWh</div><div class="kpi-change">↓ 6.2%</div></div>
+      <div class="kpi"><div class="kpi-label">峰值负荷</div>
+        <div class="kpi-value">1,286 kW</div><div class="kpi-change">↓ 11%</div></div>
+      <div class="kpi"><div class="kpi-label">本月电费</div>
+        <div class="kpi-value">142.8 万</div><div class="kpi-change">省 9.6 万</div></div>
+      <div class="kpi"><div class="kpi-label">碳排强度</div>
+        <div class="kpi-value">0.62 tCO₂/万</div><div class="kpi-change">↓ 8%</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>能耗单元</th><th>今日用电</th><th>占比</th><th>优化空间</th></tr></thead><tbody>
+        <tr><td>空压机站</td><td>5,280 kWh</td><td>28.7%</td><td>12%</td></tr>
+        <tr><td>中央空调</td><td>3,940 kWh</td><td>21.4%</td><td>8%</td></tr>
+        <tr><td>注塑机组</td><td>3,120 kWh</td><td>16.9%</td><td>移峰</td></tr>
+        <tr><td>照明系统</td><td>1,860 kWh</td><td>10.1%</td><td>LED 改造</td></tr>
+        <tr><td>其他</td><td>4,220 kWh</td><td>22.9%</td><td>—</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">负荷分解</span>
+        <span class="cap">峰谷调度</span>
+        <span class="cap">碳排核算</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        工厂能耗优化助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="工厂能耗基线报告 2026.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">工厂能耗基线报告 2026.pdf</div>
+          <div class="doc-meta"><span>92 片段</span><span>2026-11-08</span></div></div>
+        <div class="doc" data-name="分时电价与需求响应政策.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">分时电价与需求响应政策.docx</div>
+          <div class="doc-meta"><span>34 片段</span><span>2026-10-01</span></div></div>
+        <div class="doc" data-name="空压机系统节能改造方案.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">空压机系统节能改造方案.pdf</div>
+          <div class="doc-meta"><span>58 片段</span><span>2026-09-15</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>工厂能耗优化助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "工厂能耗优化助手",
+  "chats": [
+    [
+      "今天哪些设备最耗电？",
+      "Top 3：① 空压机站 5,280 kWh（占 28.7%），② 中央空调 3,940 kWh（21.4%），③ 注塑机组 3,120 kWh（16.9%）。空压机存在 22% 空载率，建议检查压力设定与泄漏点。",
+      "能管系统 EMS · 12/08 分时电表"
+    ],
+    [
+      "峰谷电价下怎么调整生产？",
+      "当前峰段 08:00-11:00 / 18:00-21:00 电价 1.08 元/kWh，谷段 23:00-07:00 为 0.38 元。建议将高耗能的注塑工序 30% 移至谷段，预计月省 4.2 万元；需评估人工夜班成本约 1.8 万元，净收益 2.4 万元。",
+      "分时电价政策 2026 · 工序能耗台账"
+    ],
+    [
+      "空压机空载率高的原因？",
+      "近 7 日空压机加载率仅 68%，压力设定 0.85 MPa 高于实际需求 0.65 MPa；另有 3 处管网泄漏点（12/05 超声检测）。建议下调压力至 0.70 MPa 并修复泄漏，预计节电 12%。",
+      " ultrasonic 泄漏检测报告 · 用气需求曲线"
+    ]
+  ],
+  "steps": [
+    [
+      "电数据采集",
+      "完成",
+      "128 块智能电表，5 分钟粒度"
+    ],
+    [
+      "负荷分解",
+      "完成",
+      "按产线 / 设备 / 工序拆解"
+    ],
+    [
+      "异常识别",
+      "完成",
+      "空压机空载率 22%"
+    ],
+    [
+      "优化测算",
+      "完成",
+      "移峰 + 降压，月省 4.2 万"
+    ],
+    [
+      "节能工单",
+      "待审批",
+      "设备部确认后执行"
+    ]
+  ],
+  "features": [
+    "负荷分解",
+    "峰谷调度",
+    "碳排核算"
+  ],
+  "domain": "智能制造"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
